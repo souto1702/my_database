@@ -1,3 +1,7 @@
+import logging 
+
+logger = logging.getLogger(__name__)
+
 def insert_db(database:list,value):
     if isinstance(value, list):
         database.extend(value)
@@ -23,10 +27,13 @@ def update_db(database:list,old_value,new_value):
         print(f"Value {old_value} not found in database.")
     return database
 
-def search_db(database:list,value):
+def value_exists(database:list,value):
     if value in database:
-        print(f"Value {value} found in database.")
-    else:
-        print(f"Value {value} not found in database.")
-    return database
+        logger.info("Value %s exists in database.", value)
+        return True
+    
+    logger.info("Value %s does not exist in database.", value)
+    return False
+
+
 

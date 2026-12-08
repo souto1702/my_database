@@ -1,4 +1,7 @@
-from functions_db import insert_db, delete_db, update_db, search_db
+from functions_db import insert_db, delete_db, update_db, value_exists
+import logging
+
+logging.basicConfig(level=logging.INFO)
 
 lista_de_compras = []
 
@@ -60,4 +63,4 @@ print(new_lista_compras)
 update_db(new_lista_compras, "Camiseta", "Blusa")
 print(new_lista_compras)
 
-search_db(new_lista_compras, "Blusa")
+print(value_exists(new_lista_compras, "Cachorro"))
